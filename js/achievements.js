@@ -18,6 +18,7 @@
     { id: "cert",     name: "Certified Awesome",       desc: "Generate a certificate of attendance",             g: 100 },
     { id: "dos",      name: "Bad Command or File Name", desc: "Boot into MS-DOS 6.22 mode",                   g: 100 },
     { id: "psv",      name: "Lichtstad Supporter",     desc: "Find the hidden football theme",                   g: 100 },
+    { id: "matrix",   name: "Reading the Code",         desc: "Find the hidden green-code theme",               g: 100 },
     { id: "newsletter", name: "Stay in the Loop",      desc: "Sign up for The Redmond Report",                         g: 50  },
     { id: "all",      name: "Completionist",           desc: "Unlock every other achievement",                   g: 200 }
   ];

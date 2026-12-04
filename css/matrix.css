@@ -1,0 +1,87 @@
+/* ============================================================
+   Matrix theme — hidden, toggled by typing 'matrix' anywhere.
+   Green phosphor on black with falling-code rain behind it.
+   ============================================================ */
+body.matrix {
+  --m-bg: #000; --m-g: #00ff41; --m-g2: #00c832; --m-dim: #0a7a26; --m-panel: rgba(0, 12, 2, .82);
+  background: var(--m-bg) !important; color: var(--m-g2);
+}
+body.matrix, body.matrix * {
+  font-family: "Cascadia Mono", Consolas, "Lucida Console", "Courier New", monospace !important;
+  text-shadow: none; box-shadow: none !important; border-radius: 0 !important;
+}
+#matrix-rain { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .4; }
+body.matrix ::selection { background: var(--m-g); color: #000; }
+body.matrix img { filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(4) brightness(.8); }
+
+body.matrix h1, body.matrix h2, body.matrix h3, body.matrix h4, body.matrix .section-title,
+body.matrix .stat .num {
+  color: var(--m-g) !important; text-shadow: 0 0 6px rgba(0,255,65,.7), 0 0 18px rgba(0,255,65,.35) !important;
+}
+body.matrix p, body.matrix li, body.matrix .desc, body.matrix .label, body.matrix .lede, body.matrix .sub { color: var(--m-g2) !important; }
+body.matrix .eyebrow, body.matrix .hero-kicker { color: var(--m-dim) !important; background: none !important; border: 0 !important; padding: 0 !important; }
+body.matrix .eyebrow::before, body.matrix .hero-kicker::before { content: "// "; }
+body.matrix a { color: var(--m-g) !important; }
+body.matrix a:hover { background: var(--m-g); color: #000 !important; text-decoration: none; }
+body.matrix strong, body.matrix b { color: #b6ffc6; }
+
+/* transparent page so the rain shows through */
+body.matrix .section, body.matrix .section.alt, body.matrix .hero, body.matrix .page-hero { background: transparent !important; }
+body.matrix .hero::before, body.matrix .hero::after { display: none !important; }
+body.matrix .hero h1::after, body.matrix .page-hero h1::after {
+  content: "\2588"; margin-left: .15em; animation: mx-blink 1s steps(1) infinite; color: var(--m-g);
+}
+@keyframes mx-blink { 50% { opacity: 0; } }
+
+body.matrix .site-header {
+  background: rgba(0,0,0,.85) !important; border-bottom: 1px solid var(--m-dim) !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+body.matrix .brand, body.matrix .brand span, body.matrix .brand small, body.matrix .nav-links a { color: var(--m-g) !important; }
+body.matrix .brand-mark span { background: var(--m-g) !important; }
+body.matrix .brand-mark span:nth-child(2), body.matrix .brand-mark span:nth-child(3) { background: var(--m-dim) !important; }
+body.matrix .nav-links a:hover, body.matrix .nav-links a.active, body.matrix .nav-links a.nav-cta { background: var(--m-g) !important; color: #000 !important; }
+body.matrix .nav-ps { background: #000 !important; color: var(--m-g) !important; border: 1px solid var(--m-g) !important; }
+body.matrix .nav-toggle span { background: var(--m-g) !important; }
+@media (max-width: 760px) { body.matrix .nav-links { background: #000 !important; border-color: var(--m-dim) !important; } }
+
+body.matrix .card, body.matrix .resource-group, body.matrix .nl-card, body.matrix .cta-band,
+body.matrix a.home-exam, body.matrix .tour-row, body.matrix .contact-card, body.matrix .stats {
+  background: var(--m-panel) !important; border: 1px solid var(--m-dim) !important;
+  box-shadow: 0 0 0 1px rgba(0,255,65,.08), 0 0 24px rgba(0,255,65,.12) !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+body.matrix .card:hover { border-color: var(--m-g) !important; transform: none; }
+body.matrix .card-icon { background: none !important; border: 1px solid var(--m-dim); }
+body.matrix svg.fi, body.matrix svg.fi-sm, body.matrix .card-icon svg { fill: var(--m-g) !important; }
+body.matrix .home-codes span, body.matrix .wn-src, body.matrix .wn-stage { background: #000 !important; color: var(--m-g) !important; border: 1px solid var(--m-dim); }
+
+body.matrix .btn, body.matrix button, body.matrix .wn-chip {
+  background: #000 !important; color: var(--m-g) !important; border: 1px solid var(--m-g) !important;
+}
+body.matrix .btn:hover, body.matrix button:hover, body.matrix .wn-chip[aria-pressed="true"] {
+  background: var(--m-g) !important; color: #000 !important; transform: none !important;
+}
+body.matrix .btn::before { content: "> "; }
+body.matrix .wn-chip .dot { display: none; }
+
+body.matrix input, body.matrix textarea, body.matrix select {
+  background: #000 !important; color: var(--m-g) !important; border: 1px solid var(--m-dim) !important; caret-color: var(--m-g);
+}
+body.matrix input::placeholder, body.matrix textarea::placeholder { color: var(--m-dim) !important; }
+body.matrix table, body.matrix th, body.matrix td, body.matrix .resource-list li, body.matrix .home-list li { border-color: #0d3d18 !important; background: transparent !important; }
+body.matrix .logo-strip svg, body.matrix .logo-strip img { filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(5); }
+body.matrix .logo-strip b, body.matrix .logo-strip span, body.matrix .logo-strip small { color: var(--m-g2) !important; }
+
+body.matrix .site-footer { background: rgba(0,0,0,.9) !important; border-top: 1px solid var(--m-dim); }
+body.matrix .site-footer h4 { color: var(--m-g) !important; }
+body.matrix .site-footer a, body.matrix .footer-bottom { color: var(--m-g2) !important; border-color: #0d3d18 !important; }
+
+/* entry message */
+#matrix-intro {
+  position: fixed; inset: 0; z-index: 99995; background: #000; color: #00ff41;
+  font: 22px/1.6 Consolas, "Courier New", monospace; padding: 12vh 8vw; white-space: pre-wrap;
+  text-shadow: 0 0 8px rgba(0,255,65,.7);
+}
+body.matrix p, body.matrix li, body.matrix .lede { text-shadow: 0 0 3px #000, 0 0 6px #000 !important; }
+body.matrix kbd, body.matrix code { background: #000 !important; color: var(--m-g) !important; border: 1px solid var(--m-dim) !important; }

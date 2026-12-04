@@ -291,6 +291,7 @@
     }
     if (on && document.body.classList.contains("dos")) window.__setDos(false);
     if (on && document.body.classList.contains("psv")) window.__setPsv(false);
+    if (on && document.body.classList.contains("matrix")) window.__setMatrix(false);
     document.body.classList.toggle("aero", on);
     if (on && window.__achieve) window.__achieve("aero");
     try { localStorage.setItem("msftu-aero", on ? "1" : "0"); } catch (e) {}
@@ -334,6 +335,7 @@
     }
     if (on && document.body.classList.contains("aero")) window.__setAero(false);
     if (on && document.body.classList.contains("psv")) window.__setPsv(false);
+    if (on && document.body.classList.contains("matrix")) window.__setMatrix(false);
     var apply = function () {
       document.body.classList.toggle("dos", on);
       dosStatus(on);
@@ -345,6 +347,82 @@
   try {
     if (localStorage.getItem("msftu-dos") === "1") window.__setDos(true);
   } catch (e) {}
+  /* ---- Matrix theme (hidden: type 'matrix') ---- */
+  var mxCssLoaded = false, mxRaf = 0;
+  function rainStart() {
+    if (document.getElementById("matrix-rain")) return;
+    var c = document.createElement("canvas");
+    c.id = "matrix-rain"; c.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(c, document.body.firstChild);
+    var x = c.getContext("2d");
+    if (!x) return;
+    var glyphs = "\uFF66\uFF67\uFF68\uFF69\uFF6A\uFF6B\uFF6C\uFF6D\uFF6E\uFF6F\uFF70\uFF71\uFF72\uFF73\uFF74\uFF75\uFF76\uFF77\uFF78\uFF79\uFF7A\uFF7B\uFF7C\uFF7D\uFF7E\uFF7F0123456789AZ-104SC-300MD-102$>_{}[]";
+    var size = 16, cols = 0, drops = [];
+    function resize() {
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      cols = Math.ceil(c.width / size);
+      drops = Array.from({ length: cols }, function () { return Math.random() * -c.height / size; });
+    }
+    resize(); window.addEventListener("resize", resize);
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var last = 0;
+    function frame(t) {
+      mxRaf = requestAnimationFrame(frame);
+      if (t - last < 50 || document.hidden) return; // ~20 fps, paused in background tabs
+      last = t;
+      x.fillStyle = "rgba(0,0,0,0.08)"; x.fillRect(0, 0, c.width, c.height);
+      x.font = size + "px monospace";
+      for (var i = 0; i < cols; i++) {
+        var ch = glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+        var y = drops[i] * size;
+        x.fillStyle = Math.random() < 0.04 ? "#d6ffe0" : "#00ff41";
+        x.fillText(ch, i * size, y);
+        if (y > c.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i] += 1;
+      }
+    }
+    if (still) { for (var k = 0; k < 60; k++) frame(k * 60); cancelAnimationFrame(mxRaf); }
+    else mxRaf = requestAnimationFrame(frame);
+  }
+  function rainStop() {
+    cancelAnimationFrame(mxRaf);
+    var c = document.getElementById("matrix-rain");
+    if (c) c.remove();
+  }
+  function mxIntro(done) {
+    var el = document.createElement("div");
+    el.id = "matrix-intro";
+    document.body.appendChild(el);
+    var text = "Connecting to msftuniversity.com...\n\nDecrypting 55 certifications...\n\nWelcome to the real cloud.";
+    var i = 0;
+    (function type() {
+      if (i <= text.length) { el.textContent = text.slice(0, i++) + "\u2588"; setTimeout(type, text.charAt(i - 1) === "\n" ? 200 : 28); }
+      else setTimeout(function () { el.remove(); done(); }, 700);
+    })();
+    el.addEventListener("click", function () { i = text.length + 1; });
+  }
+  window.__setMatrix = function (on, intro) {
+    if (on && !mxCssLoaded) {
+      var l = document.createElement("link");
+      l.rel = "stylesheet"; l.href = "/css/matrix.css";
+      document.head.appendChild(l);
+      mxCssLoaded = true;
+    }
+    if (on && document.body.classList.contains("aero")) window.__setAero(false);
+    if (on && document.body.classList.contains("dos")) window.__setDos(false);
+    if (on && document.body.classList.contains("psv")) window.__setPsv(false);
+    var apply = function () {
+      document.body.classList.toggle("matrix", on);
+      if (on) rainStart(); else rainStop();
+      if (on && window.__achieve) window.__achieve("matrix");
+    };
+    if (on && intro) mxIntro(apply); else apply();
+    try { localStorage.setItem("msftu-matrix", on ? "1" : "0"); } catch (e) {}
+  };
+  try {
+    if (localStorage.getItem("msftu-matrix") === "1") window.__setMatrix(true);
+  } catch (e) {}
+
   /* ---- Eindhoven football theme (hidden: type 'psv') ---- */
   var psvCssLoaded = false;
   window.__setPsv = function (on, splash) {
@@ -356,6 +434,7 @@
     }
     if (on && document.body.classList.contains("aero")) window.__setAero(false);
     if (on && document.body.classList.contains("dos")) window.__setDos(false);
+    if (on && document.body.classList.contains("matrix")) window.__setMatrix(false);
     document.body.classList.toggle("psv", on);
     var board = document.getElementById("psv-board");
     if (on && !board) {
@@ -393,11 +472,15 @@
   document.addEventListener("keydown", function (e) {
     var tag = (document.activeElement && document.activeElement.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA" || e.key.length !== 1) return;
-    buf = (buf + e.key.toLowerCase()).slice(-5);
-    if (buf === "vista") {
+    buf = (buf + e.key.toLowerCase()).slice(-6);
+    if (buf === "matrix") {
+      var mxOn = !document.body.classList.contains("matrix");
+      window.__setMatrix(mxOn, mxOn);
+      buf = "";
+    } else if (buf.slice(-5) === "vista") {
       window.__setAero(!document.body.classList.contains("aero"));
       buf = "";
-    } else if (buf === "msdos" && !document.body.classList.contains("dos")) {
+    } else if (buf.slice(-5) === "msdos" && !document.body.classList.contains("dos")) {
       window.__setDos(true, true);
       buf = "";
     } else if (buf.slice(-3) === "psv") {
