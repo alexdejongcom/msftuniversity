@@ -290,6 +290,7 @@
       aeroCssLoaded = true;
     }
     if (on && document.body.classList.contains("dos")) window.__setDos(false);
+    if (on && document.body.classList.contains("psv")) window.__setPsv(false);
     document.body.classList.toggle("aero", on);
     if (on && window.__achieve) window.__achieve("aero");
     try { localStorage.setItem("msftu-aero", on ? "1" : "0"); } catch (e) {}
@@ -332,6 +333,7 @@
       dosCssLoaded = true;
     }
     if (on && document.body.classList.contains("aero")) window.__setAero(false);
+    if (on && document.body.classList.contains("psv")) window.__setPsv(false);
     var apply = function () {
       document.body.classList.toggle("dos", on);
       dosStatus(on);
@@ -343,6 +345,42 @@
   try {
     if (localStorage.getItem("msftu-dos") === "1") window.__setDos(true);
   } catch (e) {}
+  /* ---- Eindhoven football theme (hidden: type 'psv') ---- */
+  var psvCssLoaded = false;
+  window.__setPsv = function (on, splash) {
+    if (on && !psvCssLoaded) {
+      var l = document.createElement("link");
+      l.rel = "stylesheet"; l.href = "/css/psv.css";
+      document.head.appendChild(l);
+      psvCssLoaded = true;
+    }
+    if (on && document.body.classList.contains("aero")) window.__setAero(false);
+    if (on && document.body.classList.contains("dos")) window.__setDos(false);
+    document.body.classList.toggle("psv", on);
+    var board = document.getElementById("psv-board");
+    if (on && !board) {
+      board = document.createElement("div");
+      board.id = "psv-board";
+      board.setAttribute("aria-hidden", "true");
+      var t = document.createElement("span");
+      t.textContent = "\u26BD  MSFTU 3 \u2013 0 BUGS  \u00B7  FULL TIME  \u00B7  Philips Stadion, Eindhoven  \u00B7  Next match: Thursday 09:30, The Redmond Report  \u00B7  Type psv again for the away kit (normal mode)  \u26BD";
+      board.appendChild(t);
+      document.body.appendChild(board);
+    } else if (!on && board) board.remove();
+    if (on && splash) {
+      var g = document.createElement("div");
+      g.id = "psv-goal";
+      g.innerHTML = "<b>GOAL!</b>";
+      document.body.appendChild(g);
+      setTimeout(function () { g.remove(); }, 2200);
+    }
+    if (on && window.__achieve) window.__achieve("psv");
+    try { localStorage.setItem("msftu-psv", on ? "1" : "0"); } catch (e) {}
+  };
+  try {
+    if (localStorage.getItem("msftu-psv") === "1") window.__setPsv(true);
+  } catch (e) {}
+
   document.addEventListener("keydown", function (e) {
     if (e.key === "F1" && document.body.classList.contains("dos")) {
       e.preventDefault();
@@ -361,6 +399,10 @@
       buf = "";
     } else if (buf === "msdos" && !document.body.classList.contains("dos")) {
       window.__setDos(true, true);
+      buf = "";
+    } else if (buf.slice(-3) === "psv") {
+      var psvOn = !document.body.classList.contains("psv");
+      window.__setPsv(psvOn, psvOn);
       buf = "";
     } else if (buf.slice(-3) === "win" && document.body.classList.contains("dos")) {
       window.__setDos(false);

@@ -1,0 +1,121 @@
+/* ============================================================
+   Eindhoven football theme — fully hidden, toggled by typing
+   'psv' anywhere. Red & white stripes, black shorts, matchday
+   floodlights and a scoreboard. No club crest or wordmark.
+   ============================================================ */
+body.psv {
+  --p-red: #e30613; --p-red-dark: #b0000c; --p-white: #ffffff; --p-black: #111111;
+  --p-grass: #1f7a35; --p-grass2: #238a3c; --p-led: #ffd400;
+  background: var(--p-white);
+  padding-bottom: 34px;
+}
+body.psv h1, body.psv h2, body.psv h3, body.psv .section-title, body.psv .stat .num {
+  font-family: "Arial Black", "Segoe UI Black", Impact, "Helvetica Neue", Arial, sans-serif !important;
+  font-style: italic; text-transform: uppercase; letter-spacing: -.01em;
+}
+body.psv a { color: var(--p-red); }
+body.psv .eyebrow { color: var(--p-red) !important; font-weight: 800; }
+
+/* ---- header: the home shirt ---- */
+body.psv .site-header {
+  background: var(--p-red) !important;
+  border-bottom: 0 !important;
+  box-shadow: 0 4px 0 var(--p-white), 0 8px 0 var(--p-black) !important;
+  backdrop-filter: none !important;
+}
+body.psv .brand, body.psv .brand span, body.psv .brand small, body.psv .nav-links a { color: var(--p-white) !important; }
+body.psv .brand-mark span { background: var(--p-white) !important; }
+body.psv .brand-mark span:nth-child(2), body.psv .brand-mark span:nth-child(3) { background: var(--p-black) !important; }
+body.psv .nav-links a:hover, body.psv .nav-links a.active { background: var(--p-red-dark) !important; color: var(--p-white) !important; }
+body.psv .nav-links a.nav-cta { background: var(--p-white) !important; color: var(--p-red) !important; font-weight: 800; }
+body.psv .nav-ps { background: var(--p-white) !important; color: var(--p-black) !important; }
+body.psv .nav-toggle span { background: var(--p-white) !important; }
+@media (max-width: 760px) { body.psv .nav-links { background: var(--p-red) !important; } }
+
+/* ---- hero: shirt stripes under a stadium-night panel ---- */
+body.psv .hero, body.psv .page-hero {
+  background:
+    radial-gradient(ellipse at 10% -10%, rgba(255,255,255,.28), transparent 35%),
+    linear-gradient(90deg, rgba(17,17,17,.92) 0%, rgba(17,17,17,.82) 55%, rgba(17,17,17,.15) 100%),
+    repeating-linear-gradient(90deg, var(--p-red) 0 80px, var(--p-white) 80px 160px) !important;
+  border-bottom: 6px solid var(--p-black);
+}
+body.psv .hero::before, body.psv .hero::after { display: none !important; }
+body.psv .hero h1, body.psv .page-hero h1 { color: var(--p-white) !important; }
+body.psv .hero-kicker { background: var(--p-red) !important; color: var(--p-white) !important; border: 0 !important; font-weight: 800; }
+body.psv .hero p, body.psv .page-hero p { color: rgba(255,255,255,.9) !important; }
+
+/* ---- alt sections: the pitch ---- */
+body.psv .section.alt {
+  background: repeating-linear-gradient(90deg, var(--p-grass) 0 90px, var(--p-grass2) 90px 180px) !important;
+  position: relative;
+}
+body.psv .section.alt::before {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: rgba(255,255,255,.55); pointer-events: none;
+}
+body.psv .section.alt .section-title, body.psv .section.alt .section-head p { color: var(--p-white) !important; }
+body.psv .section.alt .eyebrow { color: var(--p-led) !important; }
+body.psv .section.alt .container { position: relative; z-index: 1; }
+
+/* ---- cards ---- */
+body.psv .card, body.psv .resource-group {
+  border: 2px solid var(--p-black) !important; border-radius: 4px !important;
+  box-shadow: 6px 6px 0 var(--p-red) !important;
+}
+body.psv .card:hover { transform: translateY(-2px); box-shadow: 8px 8px 0 var(--p-red) !important; }
+body.psv .card-icon { background: var(--p-red) !important; }
+body.psv .card-icon svg { fill: var(--p-white) !important; }
+body.psv .card h3 { color: var(--p-black); }
+body.psv .card-link { color: var(--p-red) !important; font-weight: 800; }
+
+/* ---- buttons ---- */
+body.psv .btn-primary, body.psv .btn-blue {
+  background: var(--p-red) !important; color: var(--p-white) !important;
+  border: 2px solid var(--p-black) !important; font-weight: 800; text-transform: uppercase;
+}
+body.psv .btn-secondary, body.psv .btn-outline { border: 2px solid var(--p-white) !important; color: var(--p-white) !important; background: var(--p-black) !important; }
+body.psv .btn-outline { border-color: var(--p-red) !important; }
+
+/* ---- stats: the scoreboard ---- */
+body.psv .stats { background: var(--p-black); border: 4px solid #333; padding: 18px; }
+body.psv .stat .num { color: var(--p-led) !important; font-family: "Courier New", monospace !important; font-style: normal; }
+body.psv .stat .label { color: #ddd !important; }
+
+/* ---- dark blocks ---- */
+body.psv .cta-band, body.psv .nl-card, body.psv a.home-exam {
+  background: linear-gradient(rgba(17,17,17,.85), rgba(17,17,17,.85)),
+              repeating-linear-gradient(90deg, var(--p-red) 0 50px, var(--p-white) 50px 100px) !important;
+  border: 3px solid var(--p-red) !important;
+}
+body.psv .home-codes span { background: var(--p-red) !important; }
+body.psv .wn-chip[aria-pressed="true"] { background: var(--p-red) !important; border-color: var(--p-red) !important; }
+
+/* ---- footer: black shorts ---- */
+body.psv .site-footer { background: var(--p-black) !important; color: #ccc !important; border-top: 6px solid var(--p-red); }
+body.psv .site-footer h4 { color: var(--p-white) !important; }
+body.psv .site-footer a { color: #ddd !important; }
+body.psv .site-footer a:hover { color: var(--p-red) !important; }
+body.psv .footer-bottom { border-color: #333 !important; color: #888 !important; }
+
+/* ---- scoreboard ticker ---- */
+#psv-board {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999; height: 30px;
+  background: var(--p-black); color: var(--p-led); border-top: 3px solid var(--p-red);
+  font: 700 14px/27px "Courier New", monospace; white-space: nowrap; overflow: hidden;
+}
+#psv-board span { display: inline-block; padding-left: 100%; animation: psv-tick 28s linear infinite; }
+@keyframes psv-tick { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { #psv-board span { animation: none; padding-left: 12px; } }
+
+/* ---- kick-off splash ---- */
+#psv-goal {
+  position: fixed; inset: 0; z-index: 99995; display: flex; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(90deg, #e30613 0 12vw, #fff 12vw 24vw);
+  animation: psv-out .5s ease-in 1.5s forwards;
+}
+#psv-goal b {
+  font: italic 900 clamp(60px, 14vw, 180px)/1 "Arial Black", Impact, sans-serif; color: #fff;
+  background: #111; padding: .1em .35em; transform: rotate(-4deg); animation: psv-pop .45s cubic-bezier(.2,1.6,.5,1);
+}
+@keyframes psv-pop { from { transform: rotate(-4deg) scale(.2); } }
+@keyframes psv-out { to { opacity: 0; visibility: hidden; } }
