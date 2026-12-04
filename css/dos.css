@@ -1,0 +1,148 @@
+/* ============================================================
+   MS-DOS 6.22 mode — toggled by typing 'msdos' anywhere,
+   Enable-DOS in the terminal, or undone by typing 'win'.
+   Text-mode VGA palette, EDIT.COM menu bar, blue dialog boxes.
+   ============================================================ */
+body.dos {
+  --d-black: #000; --d-blue: #0000aa; --d-cyan: #00aaaa; --d-gray: #aaaaaa;
+  --d-dgray: #555555; --d-lcyan: #55ffff; --d-yellow: #ffff55; --d-white: #ffffff;
+  --d-lred: #ff5555; --d-lgreen: #55ff55;
+  background: var(--d-black) !important;
+  color: var(--d-gray);
+  padding-bottom: 28px;
+}
+body.dos, body.dos * {
+  font-family: "Px437 IBM VGA 8x16", "Perfect DOS VGA 437", "Lucida Console", Consolas, "Courier New", monospace !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition: none !important;
+  letter-spacing: 0 !important;
+}
+body.dos ::selection { background: var(--d-gray); color: var(--d-black); }
+body.dos img, body.dos canvas, body.dos video { image-rendering: pixelated; filter: grayscale(1) contrast(1.3); }
+body.dos svg.fi, body.dos svg.fi-sm { fill: var(--d-lcyan); }
+
+/* CRT scanlines */
+body.dos::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 99990;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.22) 2px 3px);
+}
+
+/* ---- text ---- */
+body.dos h1, body.dos h2, body.dos h3, body.dos h4,
+body.dos .section-title { color: var(--d-white) !important; font-weight: 700; text-transform: uppercase; }
+body.dos .eyebrow, body.dos .hero-kicker { color: var(--d-yellow) !important; background: none !important; border: 0 !important; padding: 0 !important; }
+body.dos p, body.dos li, body.dos .desc, body.dos .label, body.dos .sub, body.dos .lede { color: var(--d-gray) !important; }
+body.dos a { color: var(--d-lcyan) !important; text-decoration: none; }
+body.dos a:hover { background: var(--d-lcyan); color: var(--d-black) !important; text-decoration: none; }
+body.dos .card-link::after, body.dos .resource-list a::after { color: inherit !important; }
+body.dos strong, body.dos b { color: var(--d-white); }
+body.dos code, body.dos kbd { color: var(--d-yellow); background: none !important; border: 0 !important; }
+
+/* ---- header = EDIT.COM menu bar ---- */
+body.dos .site-header {
+  background: var(--d-gray) !important; border: 0 !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+body.dos .site-header .nav { min-height: 0; height: auto; padding-top: 2px; padding-bottom: 2px; }
+body.dos .brand, body.dos .brand span, body.dos .brand small { color: var(--d-black) !important; }
+body.dos .brand-mark span { background: var(--d-black) !important; }
+body.dos .nav-links a, body.dos .nav-links a.active {
+  color: var(--d-black) !important; background: none !important; padding: 2px 10px;
+}
+body.dos .nav-links a::first-letter { color: var(--d-white); }
+body.dos .nav-links a:hover, body.dos .nav-links a.nav-cta {
+  background: var(--d-black) !important; color: var(--d-gray) !important;
+}
+body.dos .nav-ps { background: var(--d-black) !important; color: var(--d-gray) !important; }
+body.dos .nav-toggle span { background: var(--d-black) !important; }
+@media (max-width: 760px) { body.dos .nav-links { background: var(--d-gray) !important; border: 0 !important; } }
+
+/* ---- hero = the C:\> prompt ---- */
+body.dos .hero, body.dos .page-hero {
+  background: var(--d-black) !important; color: var(--d-gray) !important;
+  border-bottom: 1px solid var(--d-dgray);
+}
+body.dos .hero::before, body.dos .hero::after { display: none !important; }
+body.dos .hero h1::before, body.dos .page-hero h1::before { content: "C:\\MSFTU> "; color: var(--d-gray); text-transform: none; }
+body.dos .hero h1::after, body.dos .page-hero h1::after {
+  content: "_"; color: var(--d-white); animation: dos-blink 1s steps(1) infinite;
+}
+body.dos .page-hero p { color: var(--d-gray) !important; }
+@keyframes dos-blink { 50% { opacity: 0; } }
+
+/* ---- sections ---- */
+body.dos .section, body.dos .section.alt { background: var(--d-black) !important; }
+
+/* ---- cards = blue dialog boxes with a solid shadow ---- */
+body.dos .card, body.dos .nl-card, body.dos .cta-band, body.dos .tour-row,
+body.dos .contact-card, body.dos .resource-group {
+  background: var(--d-blue) !important; color: var(--d-white) !important;
+  border: 4px double var(--d-white) !important;
+  box-shadow: 10px 10px 0 #000, 10px 10px 0 1px var(--d-dgray) !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+body.dos .card p, body.dos .card li, body.dos .card .desc, body.dos .nl-card p,
+body.dos .cta-band p, body.dos .resource-group .sub { color: var(--d-gray) !important; }
+body.dos .card h3, body.dos .nl-card h3 { color: var(--d-yellow) !important; }
+body.dos .card-icon { background: none !important; }
+body.dos .card-icon svg { fill: var(--d-lcyan) !important; }
+body.dos .card a:hover, body.dos .nl-card a:hover, body.dos .cta-band a:hover { background: var(--d-lcyan); color: var(--d-blue) !important; }
+body.dos a.home-exam { background: var(--d-blue) !important; }
+body.dos .home-codes span { background: var(--d-cyan) !important; color: var(--d-black) !important; }
+body.dos .resource-list li, body.dos .home-list li { border-color: var(--d-dgray) !important; }
+body.dos .resource-list a:hover { padding-left: 4px; }
+
+/* ---- buttons = [ OK ] ---- */
+body.dos .btn, body.dos button, body.dos .wn-chip {
+  background: var(--d-gray) !important; color: var(--d-black) !important;
+  border: 0 !important; padding: 4px 10px !important;
+  box-shadow: 6px 6px 0 #000 !important;
+}
+body.dos .btn::before { content: "< "; }
+body.dos .btn::after { content: " >"; }
+body.dos .btn:hover, body.dos button:hover, body.dos .wn-chip[aria-pressed="true"] {
+  background: var(--d-cyan) !important; color: var(--d-black) !important; transform: none !important;
+}
+body.dos .wn-chip .dot { display: none; }
+body.dos .wn-src, body.dos .wn-stage { background: var(--d-cyan) !important; color: var(--d-black) !important; }
+
+/* ---- forms ---- */
+body.dos input, body.dos textarea, body.dos select {
+  background: var(--d-black) !important; color: var(--d-white) !important;
+  border: 1px solid var(--d-gray) !important; caret-color: var(--d-white);
+}
+body.dos input::placeholder, body.dos textarea::placeholder { color: var(--d-dgray) !important; }
+body.dos .nl-msg.ok { color: var(--d-lgreen) !important; }
+body.dos .nl-msg.err { color: var(--d-lred) !important; }
+
+/* ---- stats, tables, logos ---- */
+body.dos .stat .num { color: var(--d-lcyan) !important; }
+body.dos table, body.dos th, body.dos td { border-color: var(--d-dgray) !important; background: transparent !important; color: var(--d-gray) !important; }
+body.dos th { color: var(--d-white) !important; }
+body.dos .logo-strip svg, body.dos .logo-strip img { filter: grayscale(1) brightness(2); }
+body.dos .logo-strip b, body.dos .logo-strip span { color: var(--d-gray) !important; }
+
+/* ---- footer ---- */
+body.dos .site-footer { background: var(--d-black) !important; border-top: 1px solid var(--d-dgray); color: var(--d-gray) !important; }
+body.dos .site-footer h4 { color: var(--d-white) !important; }
+body.dos .footer-bottom { border-color: var(--d-dgray) !important; color: var(--d-dgray) !important; }
+
+/* ---- EDIT.COM status line ---- */
+#dos-status {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999; height: 24px;
+  background: var(--d-cyan); color: var(--d-black); font-size: 14px; line-height: 24px;
+  display: flex; gap: 22px; padding: 0 10px; white-space: nowrap; overflow: hidden;
+}
+#dos-status b { color: var(--d-black); }
+#dos-status .r { margin-left: auto; }
+
+/* ---- boot screen ---- */
+#dos-boot {
+  position: fixed; inset: 0; z-index: 99995; background: #000; color: #aaa;
+  padding: 24px; font: 16px/1.25 "Lucida Console", Consolas, "Courier New", monospace; white-space: pre-wrap;
+}
+body.dos .nav-toggle { background: none !important; box-shadow: none !important; padding: 6px !important; }
+body.dos .nav-toggle:hover { background: var(--d-black) !important; }
+body.dos .nav-toggle:hover span { background: var(--d-gray) !important; }

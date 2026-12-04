@@ -70,6 +70,7 @@
         "  Start-Break 10:45 ...or an exact resume time)\n" +
         "  Enable-Aero       Windows Vista called...\n" +
         "  Disable-Aero      ...and 2026 answered\n" +
+        "  Enable-DOS        C:\\> like it's 1994\n" +
         "  cls / clear       Clear screen\n" +
         "  exit              Close terminal");
     } else if (c === "get-alex") {
@@ -114,6 +115,15 @@
     } else if (c === "disable-aero") {
       window.__setAero && window.__setAero(false);
       print("Aero glass disabled. Welcome back.");
+    } else if (c === "enable-dos" || c === "msdos" || c === "command.com") {
+      print("Starting MS-DOS...");
+      toggle(false);
+      setTimeout(function () { window.__setDos && window.__setDos(true, true); }, 300);
+    } else if (c === "disable-dos" || c === "win") {
+      window.__setDos && window.__setDos(false);
+      print("Back to Windows. Type Enable-DOS to return to the prompt.");
+    } else if (c === "ver") {
+      print(document.body.classList.contains("dos") ? "\nMS-DOS Version 6.22\n" : "\nMicrosoft University PowerShell 5.1 (not really)\nTry Enable-DOS for something older.\n");
     } else if (c === "get-achievements") {
       var A = window.__achievements;
       if (!A) { print("Achievement module not loaded.", "#f77"); return; }
@@ -279,6 +289,7 @@
       document.head.appendChild(l);
       aeroCssLoaded = true;
     }
+    if (on && document.body.classList.contains("dos")) window.__setDos(false);
     document.body.classList.toggle("aero", on);
     if (on && window.__achieve) window.__achieve("aero");
     try { localStorage.setItem("msftu-aero", on ? "1" : "0"); } catch (e) {}
@@ -286,6 +297,59 @@
   try {
     if (localStorage.getItem("msftu-aero") === "1") window.__setAero(true);
   } catch (e) {}
+
+  /* ---- MS-DOS 6.22 mode ---- */
+  var dosCssLoaded = false;
+  function dosStatus(on) {
+    var bar = document.getElementById("dos-status");
+    if (!on) { if (bar) bar.remove(); return; }
+    if (bar) return;
+    bar = document.createElement("div");
+    bar.id = "dos-status";
+    var page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "").toUpperCase().slice(0, 8);
+    bar.innerHTML = "<span><b>F1</b>=Help</span><span><b>~</b>=Shell</span><span>Type <b>WIN</b> to exit</span><span class=\"r\"></span>";
+    bar.querySelector(".r").textContent = "C:\\MSFTU\\" + (page || "INDEX") + ".HTM   " + "MS-DOS 6.22";
+    document.body.appendChild(bar);
+  }
+  function dosBoot(done) {
+    var el = document.createElement("div");
+    el.id = "dos-boot";
+    document.body.appendChild(el);
+    var lines = ["Starting MS-DOS...", "", "HIMEM is testing extended memory...done.", "",
+      "C:\\>C:\\DOS\\SMARTDRV.EXE /X", "C:\\>LH MOUSE.COM", "Microsoft (R) Mouse Driver Version 8.20", "",
+      "C:\\>CD MSFTU", "C:\\MSFTU>WEBSITE.EXE"];
+    var i = 0;
+    (function next() {
+      if (i < lines.length) { el.textContent += lines[i++] + "\n"; setTimeout(next, i < 3 ? 380 : 140); }
+      else setTimeout(function () { el.remove(); done && done(); }, 450);
+    })();
+  }
+  window.__setDos = function (on, boot) {
+    if (on && !dosCssLoaded) {
+      var l = document.createElement("link");
+      l.rel = "stylesheet"; l.href = "/css/dos.css";
+      document.head.appendChild(l);
+      dosCssLoaded = true;
+    }
+    if (on && document.body.classList.contains("aero")) window.__setAero(false);
+    var apply = function () {
+      document.body.classList.toggle("dos", on);
+      dosStatus(on);
+      if (on && window.__achieve) window.__achieve("dos");
+    };
+    if (on && boot) dosBoot(apply); else apply();
+    try { localStorage.setItem("msftu-dos", on ? "1" : "0"); } catch (e) {}
+  };
+  try {
+    if (localStorage.getItem("msftu-dos") === "1") window.__setDos(true);
+  } catch (e) {}
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "F1" && document.body.classList.contains("dos")) {
+      e.preventDefault();
+      toggle(true);
+      print("MS-DOS mode help\n  WIN          Return to Windows (also: type 'win' anywhere)\n  VER          Show the version\n  Enable-Aero  Jump ahead to 2007\n");
+    }
+  });
   // typing "vista" anywhere (outside inputs) toggles it
   var buf = "";
   document.addEventListener("keydown", function (e) {
@@ -294,6 +358,12 @@
     buf = (buf + e.key.toLowerCase()).slice(-5);
     if (buf === "vista") {
       window.__setAero(!document.body.classList.contains("aero"));
+      buf = "";
+    } else if (buf === "msdos" && !document.body.classList.contains("dos")) {
+      window.__setDos(true, true);
+      buf = "";
+    } else if (buf.slice(-3) === "win" && document.body.classList.contains("dos")) {
+      window.__setDos(false);
       buf = "";
     }
   });

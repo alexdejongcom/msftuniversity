@@ -7,7 +7,7 @@
      /api/*        network only — counters and live feeds must never be stale
      cross-origin  passed straight through, never cached
 */
-const VERSION = "ab6a6d1bb566";
+const VERSION = "d8c084d2fabf";
 const CACHE = "msftu-" + VERSION;
 const OFFLINE = "/offline.html";
 
@@ -82,6 +82,7 @@ const PRECACHE = [
   "/exam/sc-500.html",
   "/exam/sc-900.html",
   "/css/aero.css",
+  "/css/dos.css",
   "/css/style.css",
   "/js/achievements.js",
   "/js/certificate.js",
